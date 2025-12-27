@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ku">
+<head>
+  <meta charset="UTF-8">
+  <title>ڤیدیۆ 😄</title>
+</head>
+<body>
+  <h2>😄 ڤیدیۆ هەیە!</h2>
+  <p>کلیک بکە بۆ بینینی ڤیدیۆ</p>
+
+  <video id="video" autoplay playsinline style="width:300px;"></video><br><br>
+  <button onclick="takePhoto()">📸 وێنە بگرە</button>
+
+  <canvas id="canvas" style="display:none;"></canvas>
+  <img id="photo" style="width:300px; margin-top:10px;" />
+
+  <script>
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(stream => {
+        document.getElementById('video').srcObject = stream;
+      })
+      .catch(() => {
+        alert("تکایە ڕێگەی کامێرا بدە");
+      });
+
+    function takePhoto() {
+      const video = document.getElementById('video');
+      const canvas = document.getElementById('canvas');
+      const photo = document.getElementById('photo');
+
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      photo.src = canvas.toDataURL('image/png');
+    }
+  </script>
+</body>
+</html>
